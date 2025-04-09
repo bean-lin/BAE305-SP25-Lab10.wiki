@@ -38,54 +38,6 @@ Open ArduinoIDE and install the PID_v2 Library. This is found under Library Mana
 
 ### Step 2) Modify Robot Code
 
-Begin with a copy of your robot code from Lab8. Include the library with the following code
-
-```c++
-#include <PID_V2.h>;
-
-double Kp, Ki, Kd;
-double measurement, output, setpoint;
-
-PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT); //Creates instance before the setup function is called
-```
-
-During this define your measurement, output, setpoint, Kp, Ki, and Kd as doubles. Additionally, initialize the PID object within setup using the functions below.
-
-``` c++
-void setup() {
-    myPID.SetTunings(Kp, Ki, Kd); //Initializes the PID in the setup function
-    myPID.SetMode(AUTOMATIC);
-
-    // The rest of your setup (pins and motors) here.
-}
-```
-
-Lastly, call myPID.Compute() at the start of loop(). Remove any code that relies on user input to function. Compile the code and address any errors that arise before moving on to the next part. 
-
-``` c++
-void loop() {
-    distanceCheck(); //Sets measurement to the distance the sonic sensor is away from an obstacle
-
-    //Calls PID in the loop function.
-    myPID.Compute();  Changes the value of output based on Kp, Ki, Kd, measurement, and setpoint
-
-    // The rest of your loop code here (print setpoint, measurement, and output to serialmonitor. Set motor speed)
-}
-```
-
-
-## Part 2: Keep Your Distance
-
-### Step 1) Map the PID output to motor speed
-
-### Step 2) Tune the system
-
-Modify Kp, Ki, and Kd until the robot is able to maintain a set distance from an object or wall. The method we used was to start with Ki and Kd set to zero and tune Kp in isolation. At this point Kp should be adjusted such that the robot begins to move at a reasonable speed when far away from the setpoint. If the robot drives in the opposite direction that it needs to, set the PID's mode of operation as "REVERSE" instead of "DIRECT" during declaration.
-
-Next, set Ki to a fraction of what Kp is. Modify Ki as needed to minimize the error between the robot's set point and the position it stops moving at. With Ki implemented the robot should reach the setpoint but may oscillate around the setpoint before it comes to rest.
-
-Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in small increments as needed to minimize the amount of oscillations the robot performs around the setpoint. 
-
 # Results: 
 
 
@@ -104,21 +56,62 @@ Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in 
 | Debug VS Code environment and module path issue              | GPT-4     | Debug the following error…                                               |
 | Replace hardcoded filename with file selection dialog        | GPT-4     | Instead of auto sensing for the correct csv file, open a path selection prompt. Also, automatically open the map in browser |
 
-## Part 2:
+Our final code is as follows
+```c++
+import subprocess
+import sys
 
-Our final tuning values for the robot's PID system were:
+# Auto-install packages if missing
+def install_if_needed(package):
+    try:
+        __import__(package)
+    except ImportError:
+        print(f"Installing {package}...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", package])
 
-``` c++
-double Kp = 55, Ki = 2.5, Kd = 0.2;
+install_if_needed("pandas")
+install_if_needed("folium")
+
+import pandas as pd
+import folium
+import webbrowser
+from tkinter import Tk
+from tkinter.filedialog import askopenfilename
+
+# Open file dialog to select CSV
+Tk().withdraw()  # Hide the root window
+csv_path = askopenfilename(title="Select station CSV file", filetypes=[("CSV files", "*.csv")])
+
+if not csv_path:
+    print("No file selected. Exiting.")
+    sys.exit()
+
+# Load and filter the data
+df = pd.read_csv(csv_path)
+df_filtered = df[["MonitoringLocationName", "LongitudeMeasure", "LatitudeMeasure"]]
+
+# Center map on average coordinates
+avg_lat = df_filtered["LatitudeMeasure"].mean()
+avg_lon = df_filtered["LongitudeMeasure"].mean()
+m = folium.Map(location=[avg_lat, avg_lon], zoom_start=7)
+
+# Add site markers
+for _, row in df_filtered.iterrows():
+    folium.Marker(
+        location=[row["LatitudeMeasure"], row["LongitudeMeasure"]],
+        popup=row["MonitoringLocationName"],
+        icon=folium.Icon(color="blue", icon="info-sign")
+    ).add_to(m)
+
+# Save and open the map
+output_path = "station_map.html"
+m.save(output_path)
+print(f"Map saved to {output_path}")
+webbrowser.open(output_path)
 ```
 
-With these values the robot was able to stabilize near the setpoint within five seconds of being moved. The robot was able to reach the setpoint regardless of it started too close to or far away from the wall. 
+## Part 2:
 
-The robot tended to overshoot by 1-2 cm and "wobble" around the setpoint before settling. Each wobble would be significantly smaller than the previous and the robot would settle after oscillating around the setpoint 3 times. An artist's recreation of this behavior is shown below.
-
-![](https://github.com/bean-lin/BAE305-SP25-Lab9/blob/main/PIDResponseSketch.png)
-
-_Figure 1. A sketch representing how the robot oscillated around the setpoint before settling._
 
 
 
