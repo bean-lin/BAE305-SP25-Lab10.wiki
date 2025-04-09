@@ -92,6 +92,18 @@ Last, introduce Kd at a similarly small fraction of Kp. Tweak Kp, Ki, and Kd in 
 
 ## Part 1:
 
+| **Goal**                                                     | **Model** | **Prompt**                                                                 |
+|--------------------------------------------------------------|-----------|---------------------------------------------------------------------------|
+| Filter CSV to only relevant data                             | GPT-4     | Parse through the first row of this CSV file to find the following info… |
+| Request Python code to perform filtering                     | GPT-4     | We need python code that will do this process                            |
+| Plot filtered CSV data on a map                              | GPT-4     | Next, we need to use this filtered work to pinpoint each location on a map |
+| Combine filtering and plotting into one script               | GPT-4     | Combine all the code into one so we are not saving filtered work and then pulling it |
+| Handle missing module errors (e.g., pandas)                  | GPT-4     | `import pandas as pd` ModuleNotFoundError: No module named 'pandas'      |
+| Add automatic package installation                           | GPT-4     | Can we add an if statement to install those if they are not already      |
+| Fix `station.csv` FileNotFoundError                          | GPT-4     | FileNotFoundError: [Errno 2] No such file or directory: 'station.csv'    |
+| Debug VS Code environment and module path issue              | GPT-4     | Debug the following error…                                               |
+| Replace hardcoded filename with file selection dialog        | GPT-4     | Instead of auto sensing for the correct csv file, open a path selection prompt. Also, automatically open the map in browser |
+
 ## Part 2:
 
 Our final tuning values for the robot's PID system were:
