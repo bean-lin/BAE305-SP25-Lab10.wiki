@@ -110,8 +110,28 @@ print(f"Map saved to {output_path}")
 webbrowser.open(output_path)
 ```
 
-## Part 2:
+## Part 2 (Ben):
 
+| **Goal**                                                      | **Model** | **Prompt**                                                                                              |
+|---------------------------------------------------------------|-----------|----------------------------------------------------------------------------------------------------------|
+| Load and examine headers in time-series water quality CSV     | GPT-4     | First look through the CSV file to find the appropriate headers, and then generate python code…         |
+| Clarify plotting library preference                           | GPT-4     | Let's use a matplotlib window                                                                            |
+| Fix error from non-string values in CharacteristicName column | GPT-4     | TypeError: 'value' must be an instance of str or bytes, not a float                                      |
+| Request full code with fix included                           | GPT-4     | Append to the whole code                                                                                 |
+| Diagnose missing data points in Arsenic line plot             | GPT-4     | It seems there is data loss. We are only getting 3 output lines for arsenic instead…                    |
+| Add diagnostic output to check where values are dropped       | GPT-4     | Yes, append to whole code                                                                                |
+| Confirm scope of characteristic filtering                     | GPT-4     | Are you checking only Arsenic or are you checking all characteristics                                   |
+| Request Y-axis unit labels                                    | GPT-4     | The y axis is not properly displaying what units the measurements are in…                               |
+| Ask to include units in plot automatically                   | GPT-4     | Just list that there are multiple units if that is the case. Let's show the whole code now              |
+| Request list of available characteristics before prompt       | GPT-4     | During the prompt asking which grid to make, can you list all the types possible?                       |
+| Resolve NameError due to premature variable reference         | GPT-4     | NameError: name 'df' is not defined                                                                      |
+| Fix jumpy line appearance with markers                        | GPT-4     | It looks like the dates are throwing off data points maybe. The lines jump at some x values…            |
+| Add markers to plot                                           | GPT-4     | Add markers and update code                                                                              |
+| Request ability to plot two characteristics together          | GPT-4     | Can we now plot two different characteristics at the same time                                           |
+| Confirm filter should only include overlapping sites          | GPT-4     | Only overlapping                                                                                         |
+| Request final script with dual Y-axes and shared X-axis       | GPT-4     | Add markers and update code                                                                              |
+
+## Part 2 (Avis):
 
 
 
