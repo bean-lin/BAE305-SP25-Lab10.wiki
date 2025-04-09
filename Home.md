@@ -154,7 +154,7 @@ webbrowser.open(output_path)
 | Request to show two different characteristics on a single plot          | GPT-4     | Can we now plot two different characteristics at the same time                                                                                   |
 | Ask for complete final dual-axis plotting script                        | GPT-4     | Add markers and update code                                                                                                                      |
 
-Final App[Final App Link](https://bae305-sp25-lab10-app.streamlit.app) ([https://bae305-sp25-lab10-app.streamlit.app](https://bae305-sp25-lab10-app.streamlit.app))
+[Final App Link](https://bae305-sp25-lab10-app.streamlit.app) ([https://bae305-sp25-lab10-app.streamlit.app](https://bae305-sp25-lab10-app.streamlit.app))
 
 # Discussion: 
 
