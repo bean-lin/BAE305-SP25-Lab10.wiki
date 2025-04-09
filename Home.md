@@ -156,6 +156,8 @@ webbrowser.open(output_path)
 
 [Final App Link](https://bae305-sp25-lab10-app.streamlit.app) ([https://bae305-sp25-lab10-app.streamlit.app](https://bae305-sp25-lab10-app.streamlit.app))
 
+Here is the GitHub for the launched app: https://github.com/bean-lin/BAE305-SP25-StreamlitApp
+
 # Discussion: 
 
 
