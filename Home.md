@@ -142,6 +142,17 @@ webbrowser.open(output_path)
 | Fix the y-axis to treat data as floats and reduce clutter with well-formatted ticks.                    | GPT-4-turbo | Great! The user input works. However, the y-axis is still cluttered an disorganized. Try handling characteristic data as floats instead of string and formatting the y-axis with a limited number of lines.                                     |
 | Allow the user to select two characteristics to plot on the same chart, with dual y-axes.               | GPT-4-turbo | Fantastic! Could you modify the code such that the user can provide two characteristics to plot at the same time?                                                                                                                              |
 
+## Part 3
+
+| **Goal**                                                                 | **Model** | **Prompt**                                                                                                                                       |
+|--------------------------------------------------------------------------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| Build a Streamlit app to upload, filter, and visualize contaminants     | GPT-4     | In this section your goal is to develop a Streamlit app that allows the user to upload both databases used in Part 1 and 2…                      |
+| Request full Streamlit code with filtering and mapping                  | GPT-4     | (continued from above)                                                                                                                           |
+| Ask for a summary of this new Streamlit-related conversation            | GPT-4     | Summarize the part 2 conversation in the same format as before                                                                                   |
+| State intention to deploy via Streamlit.io with GitHub integration      | GPT-4     | I am going to use Streamlit.io to deploy an app from github…                                                                                     |
+| Confirm data filtering logic should use overlapping sites only          | GPT-4     | Only overlapping                                                                                                                                 |
+| Request to show two different characteristics on a single plot          | GPT-4     | Can we now plot two different characteristics at the same time                                                                                   |
+| Ask for complete final dual-axis plotting script                        | GPT-4     | Add markers and update code                                                                                                                      |
 
 # Discussion: 
 
