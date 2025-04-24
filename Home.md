@@ -39,6 +39,17 @@ Continue the conversation that generated the code from the previous step and pro
 
 ## Part 2: What's Trending
 
+### Step 1) Download and inspect narrowresults.csv
+
+As was done in part 1, download and view the contents of the file narrowresults.csv.
+
+### Step 2) Generate Python code that graphs the contents of the narrowresults.csv
+
+Prompt the AI LLM for Python code that displays the contents of the file on a line graph. Each site should be it's own series on the graph, notated by a unique color. The x and y axes should be intelligible and organized with the x-axis representing time and the y-axis representing one type of data from the document. The AI may need to be directly prompted to treat data values as floats instead of strings in order to de-clutter the axes. 
+
+### Step 3) Modify the code to display two type of data at once
+
+Continuing the conversation from the previous step, prompt the AI model to modify the existing code to display a dual y-axis plot. 
 
 ## Part 3: Streamlit
 
@@ -164,6 +175,17 @@ webbrowser.open(output_path)
 Here is the GitHub for the launched app: https://github.com/bean-lin/BAE305-SP25-StreamlitApp
 
 # Discussion: 
+
+### Part 1
+
+
+### Part 2
+
+For many combinations of dual y-axis graphs, the resulting graph would be incredibly busy with overlapping data points, making the graph difficult to interpret. To address this, we filtered out graphs to only display series from sites that that had data for both queried characteristics. 
+
+### Part 3
+
+
 
 
 ## Discussion Question:
