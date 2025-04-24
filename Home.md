@@ -53,6 +53,22 @@ Continuing the conversation from the previous step, prompt the AI model to modif
 
 ## Part 3: Streamlit
 
+### Step 1) Log into Streamlit
+
+Use your Github account or another account to log into Streamlit.
+
+### Step 2) Prepare the app code
+
+In your github account, prepare a public repository, (ours is BAE305-SP25-StreamlitApp). In this repository, create a blank .py file called streamlit_app.py.
+
+### Step 3) Use your preferred LLM to develop code
+
+Feed your part 1 and part 2 work and prompt the LLM to write code for your Streamlit app. Debug until your website is working. Ensure that you create a requirements.txt file in the repository to list the necessary packages like Folium, Pandas, and Streamlit.
+
+### Step 4) Deploy the page
+
+Once your webpage is working as expected, ensure the app is published, the repository is public, and keep your github and streamlit page links.
+
 
 # Results: 
 
