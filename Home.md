@@ -178,9 +178,9 @@ For many combinations of dual y-axis graphs, the resulting graph would be incred
 
 The final part brought all previous efforts into a streamlined web interface using Streamlit. The AI utilized our two parts of code and combined the file uploading, location mapping, and dual-axis plotting into a single app. It also integrated some filters like dates and concentrations to provide a simple environment for data visualization. Then we deployed the code to Streamlit.io to launch a user-accessible tool on a web interface.
 
+While there are clear advantages to using LLMs, the increasing reliance on AI also raises important ethical and professional questions. Using LLMs may reduce the development of traditional coding skills and conceptual understanding. This can become a major problem, especially in new engineers who have not developed coding background. Furthermore, the training and resource usage of LLMs can have a major impact in energy usage and illegal data usage. This tradeoff of benefits and detriments for LLMs is important to note, especially when it comes to producing work with high integrity and confidence.
+
 # Conclusion: 
 This lab demonstrated how AI-powered tools like ChatGPT can streamline the process of data analysis, visualization, and app development. Through our use of clear and goal oriented prompts, we were able to generate functional Python code that parsed large datasets, displayed results on maps and charts, and culminated in an interactive Streamlit application.
-
-While there are clear advantages to using LLMs, the increasing reliance on AI also raises important ethical and professional questions. Using LLMs may reduce the development of traditional coding skills and conceptual understanding. This can become a major problem, especially in new engineers who have not developed coding background. Furthermore, the training and resource usage of LLMs can have a major impact in energy usage and illegal data usage. This tradeoff of benefits and detriments for LLMs is important to note, especially when it comes to producing work with high integrity and confidence.
 
 Overall, AI can be a strong assistant for optimizing workflow and efficiency, but it must be used in a responsible way. An engineer should still be able to check their work and understand if it is ethical, safe, and clear.
