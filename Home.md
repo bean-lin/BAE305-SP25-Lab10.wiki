@@ -78,14 +78,14 @@ Once your webpage is working as expected, ensure the app is published, the repos
 
 | **Goal**                                                     | **Model** | **Prompt**                                                                 |
 |--------------------------------------------------------------|-----------|---------------------------------------------------------------------------|
-| Filter CSV to only relevant data                             | GPT-4     | Parse through the first row of this CSV file to find the following info… |
+| Filter CSV to only relevant data                             | GPT-4     | Parse through the first row of this CSV file to find the following information. We want to find the location name and then display longitude and latitude. We are developing code to do this for each site name. Each site is on its own respective row. Feel free to remove all of the empty or irrelevant columns other than the three mentioned |
 | Request Python code to perform filtering                     | GPT-4     | We need python code that will do this process                            |
 | Plot filtered CSV data on a map                              | GPT-4     | Next, we need to use this filtered work to pinpoint each location on a map |
 | Combine filtering and plotting into one script               | GPT-4     | Combine all the code into one so we are not saving filtered work and then pulling it |
-| Handle missing module errors (e.g., pandas)                  | GPT-4     | `import pandas as pd` ModuleNotFoundError: No module named 'pandas'      |
+| Handle missing module errors (e.g., pandas)                  | GPT-4     | import pandas as pd ModuleNotFoundError: No module named 'pandas'        |
 | Add automatic package installation                           | GPT-4     | Can we add an if statement to install those if they are not already      |
 | Fix `station.csv` FileNotFoundError                          | GPT-4     | FileNotFoundError: [Errno 2] No such file or directory: 'station.csv'    |
-| Debug VS Code environment and module path issue              | GPT-4     | Debug the following error…                                               |
+| Debug VS Code environment and module path issue              | GPT-4     | Debug the following error                                                                 |
 | Replace hardcoded filename with file selection dialog        | GPT-4     | Instead of auto sensing for the correct csv file, open a path selection prompt. Also, automatically open the map in browser |
 
 Our final code is as follows
@@ -146,35 +146,32 @@ webbrowser.open(output_path)
 
 | **Goal**                                                      | **Model** | **Prompt**                                                                                              |
 |---------------------------------------------------------------|-----------|----------------------------------------------------------------------------------------------------------|
-| Load and examine headers in time-series water quality CSV     | GPT-4     | First look through the CSV file to find the appropriate headers, and then generate python code…         |
+| Load and examine headers in time-series water quality CSV     | GPT-4     | The following work will be for part 2 of our project. We would like to use a similar code to the previous one. Our new parameters are to filter for a desired water quality characteristic, and plots the results. Each site should be represented as a separate line with a different color, where the Y-axis represents the measured values and the X-axis represents time. First look through the CSV file to find the appropriate headers, and then generate python code to plot the relevant information |
 | Clarify plotting library preference                           | GPT-4     | Let's use a matplotlib window                                                                            |
 | Fix error from non-string values in CharacteristicName column | GPT-4     | TypeError: 'value' must be an instance of str or bytes, not a float                                      |
 | Request full code with fix included                           | GPT-4     | Append to the whole code                                                                                 |
-| Diagnose missing data points in Arsenic line plot             | GPT-4     | It seems there is data loss. We are only getting 3 output lines for arsenic instead…                    |
+| Diagnose missing data points in Arsenic line plot             | GPT-4     | It seems there is data loss. We are only getting 3 output lines for arsenic instead of the numerous ones like in the CSV file. Where are we losing values? |
 | Add diagnostic output to check where values are dropped       | GPT-4     | Yes, append to whole code                                                                                |
 | Confirm scope of characteristic filtering                     | GPT-4     | Are you checking only Arsenic or are you checking all characteristics                                   |
-| Request Y-axis unit labels                                    | GPT-4     | The y axis is not properly displaying what units the measurements are in…                               |
+| Request Y-axis unit labels                                    | GPT-4     | The y axis is not properly displaying what units the measurements are in, can we do that as well?       |
 | Ask to include units in plot automatically                   | GPT-4     | Just list that there are multiple units if that is the case. Let's show the whole code now              |
 | Request list of available characteristics before prompt       | GPT-4     | During the prompt asking which grid to make, can you list all the types possible?                       |
 | Resolve NameError due to premature variable reference         | GPT-4     | NameError: name 'df' is not defined                                                                      |
-| Fix jumpy line appearance with markers                        | GPT-4     | It looks like the dates are throwing off data points maybe. The lines jump at some x values…            |
+| Fix jumpy line appearance with markers                        | GPT-4     | It looks like the dates are throwing off data points maybe. The lines jump at some x values instead of making straight connected lines |
 | Add markers to plot                                           | GPT-4     | Add markers and update code                                                                              |
 | Request ability to plot two characteristics together          | GPT-4     | Can we now plot two different characteristics at the same time                                           |
 | Confirm filter should only include overlapping sites          | GPT-4     | Only overlapping                                                                                         |
 | Request final script with dual Y-axes and shared X-axis       | GPT-4     | Add markers and update code                                                                              |
 
 
+
 ## Part 3
 
 | **Goal**                                                                 | **Model** | **Prompt**                                                                                                                                       |
 |--------------------------------------------------------------------------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| Build a Streamlit app to upload, filter, and visualize contaminants     | GPT-4     | In this section your goal is to develop a Streamlit app that allows the user to upload both databases used in Part 1 and 2…                      |
-| Request full Streamlit code with filtering and mapping                  | GPT-4     | (continued from above)                                                                                                                           |
+| Build a Streamlit app to upload, filter, and visualize contaminants     | GPT-4     | In this section your goal is to develop a Streamlit app that allows the user to upload both databases used in Part 1 and 2, to search for a contaminant in the databases. Once a contaminant has been selected you should be able to define the range of values and dates that you want to show. After modifying the ranges, update the map showing the location of the stations with the contaminant within that range and measured during the time frame. It should also show you a trend over time of the contaminant in all the stations shown. The app deployed is using python |
 | Ask for a summary of this new Streamlit-related conversation            | GPT-4     | Summarize the part 2 conversation in the same format as before                                                                                   |
-| State intention to deploy via Streamlit.io with GitHub integration      | GPT-4     | I am going to use Streamlit.io to deploy an app from github…                                                                                     |
-| Confirm data filtering logic should use overlapping sites only          | GPT-4     | Only overlapping                                                                                                                                 |
-| Request to show two different characteristics on a single plot          | GPT-4     | Can we now plot two different characteristics at the same time                                                                                   |
-| Ask for complete final dual-axis plotting script                        | GPT-4     | Add markers and update code                                                                                                                      |
+| State intention to deploy via Streamlit.io with GitHub integration      | GPT-4     | I am going to use Streamlit.io to deploy an app from github. I want to include code to produce outputs with the following constraints: In this section your goal is to develop a Streamlit app that allows the user to upload both databases used in Part 1 and 2, to search for a contaminant in the databases. Once a contaminant has been selected you should be able to define the range of values and dates that you want to show. After modifying the ranges, update the map showing the location of the stations with the contaminant within that range and measured during the time frame. It should also show you a trend over time of the contaminant in all the stations shown. The app deployed is using python |
 
 [Final App Link](https://bae305-sp25-lab10-app.streamlit.app) ([https://bae305-sp25-lab10-app.streamlit.app](https://bae305-sp25-lab10-app.streamlit.app))
 
