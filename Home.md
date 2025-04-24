@@ -8,7 +8,7 @@
 
 # Lab Summary
 
-
+In this lab we learned how to use an AI language learning model to generate code. The code we generated heavily utilized external Python libraries such as PANDAS, NumPy, and Folium to manipulate and organize large amounts of data from external files. This lab culminated with the development of a Streamlit app that utilized AI generated code to run the back-end of a website. Throughout this process, we became familiar with debugging AI generated code and the intricacies of prompt generation.
 
 # Methods/Tests: 
 
@@ -31,11 +31,11 @@ Open the file in Excel (or an equivalent program) and examine the data. Take not
 
 Once you are familiar with the dataset and understand what to ask for, query an AI language learning model (in our case Chat GPT 4) to write a program that will open station.csv, filter the database for named site locations, and display the information of each site without repetition. Record every prompt that you use.
 
-If you are not using a model that supports file uploads, it is important to provide the model with exact details about the database. Include the name of each header that needs inspecting, if the file is arranged vertically or horizontally, and the method by which data should be displayed. Requiring the AI to generate code that uses the PANDAS and tkinter libraries may minimize the amount of back and forth debugging needed to get the code to function. 
+If you are not using a model that supports file uploads, it is important to provide the model with exact details about the database. Include the name of each header that needs inspecting, if the file is arranged vertically or horizontally, and the method by which data should be displayed. Requiring the AI to generate code that uses the PANDAS and Tkinter libraries may minimize the amount of back and forth debugging needed to get the code to function. 
 
 ### Step 3) Prompt the AI LLM to generate a map displaying the data from station.csv
 
-Continue the conversation that generated the code from the previous step and prompt the AI to display the data on a map. This will require each site to by identified by it's latitudinal and longitudinal coordinates, which are included in the .csv file. If the code it provides does not display on a real map, require the model to use the Python library folium to generate an interactive map.  
+Continue the conversation that generated the code from the previous step and prompt the AI to display the data on a map. This will require each site to by identified by it's latitudinal and longitudinal coordinates, which are included in the .csv file. If the code it provides does not display on a real map, require the model to use the Python library Folium to generate an interactive map.  
 
 ## Part 2: What's Trending
 
