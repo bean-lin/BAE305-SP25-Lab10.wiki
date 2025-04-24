@@ -126,7 +126,7 @@ print(f"Map saved to {output_path}")
 webbrowser.open(output_path)
 ```
 
-## Part 2 (Ben):
+## Part 2:
 
 | **Goal**                                                      | **Model** | **Prompt**                                                                                              |
 |---------------------------------------------------------------|-----------|----------------------------------------------------------------------------------------------------------|
@@ -147,16 +147,6 @@ webbrowser.open(output_path)
 | Confirm filter should only include overlapping sites          | GPT-4     | Only overlapping                                                                                         |
 | Request final script with dual Y-axes and shared X-axis       | GPT-4     | Add markers and update code                                                                              |
 
-## Part 2 (Avis):
-
-| Goal                                                                 | Model   | Prompt                                                                                                                                                                                                                                                                               |
-|----------------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Load a USGS .csv file using Pandas, filter by characteristic, and plot results by site over time.        | GPT-4-turbo | Hello, ChatGPT. I have a .cvs file from USGS titled "narrowresult.csv" that I need to access data from using Python. Could you write a function in Python that utilizes PANDAS to database, filter for a desired water quality characteristic, and plot the results? Each site should be represented as a separate line with a different color, where the Y-axis represents the measured values and the X-axis represents time. |
-| Automatically detect all available characteristics and let the user select which to plot.                | GPT-4-turbo | Please auto-detect which characteristics are available in the file and modify the code to allow the user to select which characteristic to display on the line plot.                                                                           |
-| Modify the code to use a dropdown menu for characteristic selection (Jupyter-compatible).                | GPT-4-turbo | A version with dropdown input would be great! Also, I noticed that the y-axis was not organized and labels were overlapping with one another. Could you update the code to plot all values on clean looking, unified axes?                     |
-| Modify the code to work in Visual Studio Code with text input instead of dropdowns.                     | GPT-4-turbo | The code you provided runs but does not create a dropdown window. Could you rewrite it in a way that is compatible with the application Visual Studio Code?                                                                                     |
-| Fix the y-axis to treat data as floats and reduce clutter with well-formatted ticks.                    | GPT-4-turbo | Great! The user input works. However, the y-axis is still cluttered an disorganized. Try handling characteristic data as floats instead of string and formatting the y-axis with a limited number of lines.                                     |
-| Allow the user to select two characteristics to plot on the same chart, with dual y-axes.               | GPT-4-turbo | Fantastic! Could you modify the code such that the user can provide two characteristics to plot at the same time?                                                                                                                              |
 
 ## Part 3
 
