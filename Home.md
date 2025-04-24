@@ -4,7 +4,7 @@
 * Benjamin Lin
 * Avis Chen
 
-  04/16/2025
+  04/23/2025
 
 # Lab Summary
 
@@ -12,31 +12,36 @@
 
 # Methods/Tests: 
 
-_Objective: Familiarize yourself with the Arduino IDE and Red Board (Arduino UNO)._
+_Objective: Familiarize yourself with AI prompt manipulation and code generation._
 
 This lab will require the following equipment:
 
-•	A Computer running Arduino IDE, and Chrome Browser.
+•	A Computer running a python code editor (Visual Studio Code) and a browser with ChatGPT access.
 
-•	SparkFun Inventor’s kit
+## Part 1: Map it
 
-•	RedBoard
+### Step 1) Download and examine station.csv
 
-•	Ultrasonic sensor
+Before getting started with AI, download the file station.csv provided by your lab instructor. This file can also be sourced from the United States Geological Survey website, [usgs.gov](usgs.gov). 
 
-•	Two motors
+Open the file in Excel (or an equivalent program) and examine the data. Take note of the names of headers and the types of data values listed in the document. Understanding the structure of the file will allow you to be direct and precise when you prompt the AI model. 
 
-•	Motor Driver
 
-•	Battery pack
+### Step 2) Prompt an AI LLM to generate a Python program
 
-## Part 1: PID Use
+Once you are familiar with the dataset and understand what to ask for, query an AI language learning model (in our case Chat GPT 4) to write a program that will open station.csv, filter the database for named site locations, and display the information of each site without repetition. Record every prompt that you use.
 
-### Step 1) Install PID_v2 Library
+If you are not using a model that supports file uploads, it is important to provide the model with exact details about the database. Include the name of each header that needs inspecting, if the file is arranged vertically or horizontally, and the method by which data should be displayed. Requiring the AI to generate code that uses the PANDAS and tkinter libraries may minimize the amount of back and forth debugging needed to get the code to function. 
 
-Open ArduinoIDE and install the PID_v2 Library. This is found under Library Manager>Tools>ManageLibraries. Then search for PID_v2. Install the latest library which is developed by Brett Beauregard.
+### Step 3) Prompt the AI LLM to generate a map displaying the data from station.csv
 
-### Step 2) Modify Robot Code
+Continue the conversation that generated the code from the previous step and prompt the AI to display the data on a map. This will require each site to by identified by it's latitudinal and longitudinal coordinates, which are included in the .csv file. If the code it provides does not display on a real map, require the model to use the Python library folium to generate an interactive map.  
+
+## Part 2: What's Trending
+
+
+## Part 3: Streamlit
+
 
 # Results: 
 
