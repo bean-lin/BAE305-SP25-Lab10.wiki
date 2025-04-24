@@ -166,6 +166,8 @@ Here is the GitHub for the launched app: https://github.com/bean-lin/BAE305-SP25
 
 # Discussion: 
 
+While there are clear advantages to using LLMs, the increasing reliance on AI also raises important ethical and professional questions. Using LLMs may reduce the development of traditional coding skills and conceptual understanding. This can become a major problem, especially in new engineers who have not developed coding background. Furthermore, the training and resource usage of LLMs can have a major impact in energy usage and illegal data usage. This tradeoff of benefits and detriments for LLMs is important to note, especially when it comes to producing work with high integrity and confidence.
+
 ### Part 1
 
 The first part of the lab focused on using AI to generate code that could extract and visualize geographic data from a CSV file. After we noted the structure of the given station.csv file, we prompted an AI model to filter the relevant columns and plot each monitoring location on a map using the python Folium library. This part went smoothly because we provided the model with specific header names and file details. Our LLM prompts were also goal focused and clear, significantly reduced debugging time. It is worth noting that the code only useful for these specific header names, so it must follow the same format.
@@ -177,8 +179,6 @@ For many combinations of dual y-axis graphs, the resulting graph would be incred
 ### Part 3
 
 The final part brought all previous efforts into a streamlined web interface using Streamlit. The AI utilized our two parts of code and combined the file uploading, location mapping, and dual-axis plotting into a single app. It also integrated some filters like dates and concentrations to provide a simple environment for data visualization. Then we deployed the code to Streamlit.io to launch a user-accessible tool on a web interface.
-
-While there are clear advantages to using LLMs, the increasing reliance on AI also raises important ethical and professional questions. Using LLMs may reduce the development of traditional coding skills and conceptual understanding. This can become a major problem, especially in new engineers who have not developed coding background. Furthermore, the training and resource usage of LLMs can have a major impact in energy usage and illegal data usage. This tradeoff of benefits and detriments for LLMs is important to note, especially when it comes to producing work with high integrity and confidence.
 
 # Conclusion: 
 This lab demonstrated how AI-powered tools like ChatGPT can streamline the process of data analysis, visualization, and app development. Through our use of clear and goal oriented prompts, we were able to generate functional Python code that parsed large datasets, displayed results on maps and charts, and culminated in an interactive Streamlit application.
